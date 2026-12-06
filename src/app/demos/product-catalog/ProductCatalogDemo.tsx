@@ -107,7 +107,7 @@ export default function ProductCatalogDemo() {
       </div>
 
       <header className={styles.siteHeader}>
-        <a className={styles.wordmark} href="#top" aria-label="Catalog Sample home">
+        <a className={styles.wordmark} href="#top">
           <span className={styles.wordmarkMark} aria-hidden="true">CS</span>
           <span>Catalog Sample</span>
         </a>
@@ -220,7 +220,7 @@ export default function ProductCatalogDemo() {
           <p className={styles.eyebrow}>Data feeds</p>
           <h2>Two sample imports</h2>
         </div>
-        <div className={styles.shopStats} aria-label="Sample catalog status">
+        <div className={styles.shopStats} role="group" aria-label="Sample catalog status">
           <div><strong>2</strong><span>Data feeds</span></div>
           <div><strong>4</strong><span>Visible records</span></div>
           <div><strong>0</strong><span>Stale records</span></div>
@@ -291,7 +291,7 @@ export default function ProductCatalogDemo() {
               aria-label="Close interface notes"
               onClick={() => setNotesOpen(false)}
             >
-              ×
+              <span aria-hidden="true">×</span>
             </button>
             <p className={styles.eyebrow}>Import details</p>
             <h2 id="notes-title">Shared product fields</h2>

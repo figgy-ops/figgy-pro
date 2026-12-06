@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Training assignments | Caroline McLallen</title>
+<style>
+:root{--ink:#24203b;--dim:#504967;--blue:#362185;--paper:#faf9f6;--lav:#e6defb;--line:#cfc7db;--mint:#e1f2e8;--amber:#f9ebc9;--red:#f9dde0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}.wrap{width:min(66rem,calc(100% - 3rem));margin:auto}header{padding:1.25rem 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap}a{color:var(--blue);text-underline-offset:.2em}h1{font-size:clamp(2rem,6vw,3.65rem);letter-spacing:-.055em;line-height:1;margin:0}h2{font-size:1.25rem;margin:0}p{margin:.4em 0 0}.top{padding:2rem 0 1.5rem}.top p{max-width:55ch}.app{border:2px solid var(--ink);background:#fff;box-shadow:5px 5px var(--ink);margin-bottom:2.2rem}.app-head{padding:1.05rem;background:var(--lav);border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.3rem 1rem}.app-head span{font:.87rem/1.3 ui-monospace,monospace}.controls{display:flex;gap:.55rem;flex-wrap:wrap;padding:1rem}.controls button{cursor:pointer;min-height:44px;border:1px solid var(--blue);color:var(--blue);background:white;font:650 .95rem system-ui;padding:.65rem .7rem}.controls button:first-child{color:white;background:var(--blue)}.controls button:disabled{cursor:default;opacity:.55}.controls button:not(:disabled):hover{box-shadow:2px 2px var(--ink)}:focus-visible{outline:3px solid #7148d0;outline-offset:3px}.statusbar{margin:0;padding:.7rem 1rem;background:#f2eef9;border-block:1px solid var(--line);font:650 .9rem/1.5 ui-monospace,monospace}.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem;padding:0 1rem}.rows details{border-bottom:1px solid var(--line);min-width:0}.rows summary{cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.25rem .7rem;align-items:center;min-height:48px;padding:.38rem 0}.rows summary b:before{content:'+';display:inline-block;width:1.05em;color:var(--blue)}.rows details[open] summary b:before{content:'−'}.rows p{margin:0 0 .65rem 1.05rem;color:var(--dim);font-size:.92rem}.pill{font-size:.81rem;font-weight:750;padding:.18rem .5rem;background:#f2eef9}.pill.created{background:var(--mint)}.pill.skipped{background:var(--amber)}.pill.failed{background:var(--red)}.log{padding:.8rem 1rem 1.05rem}.log ol{margin:.35rem 0 0;padding-left:1.5rem;font-size:.9rem}.log summary{cursor:pointer;color:var(--blue);min-height:38px;padding:.3rem 0}.context{border-top:1px solid var(--line);padding:1.25rem 0 2rem}.context ul{padding-left:1.15rem}.context p{max-width:63ch}noscript p{padding:0 1rem 1rem}
+@media(max-width:650px){.wrap{width:calc(100% - 1.75rem)}.top{padding:1.35rem 0 1rem}.rows{grid-template-columns:1fr}.app-head,.controls,.statusbar,.log{padding-inline:.72rem}.rows{padding-inline:.72rem}}
+
+/* Flow canvas */
+.flow-shell{border-bottom:1px solid #c8d3e0;color:#182338;background:#f4f7fb}
+.flow-top{background:#eef4fc;border-block:1px solid #c8d3e0;display:flex;align-items:center;gap:.55rem 1rem;justify-content:space-between;flex-wrap:wrap;padding:.55rem .88rem}
+.flow-top b{color:#173c77}.flow-top label{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.88rem}
+.flow-top select{background:#fff;color:inherit;border:1px solid #8296b2;border-radius:3px;min-height:40px;padding:0 .35rem;font:inherit}
+.flow-designer{display:grid;grid-template-columns:minmax(11rem,.82fr) minmax(0,2fr)}
+.inspector{background:white;border-right:1px solid #c8d3e0;padding:.85rem;min-width:0}
+.inspector .meta{font:.79rem/1.4 system-ui,sans-serif;font-weight:700;color:#465b76;margin:0 0 .5rem}
+.inspector h3{font-size:1.05rem;line-height:1.35;margin:0}
+.inspector p{font-size:.9rem;overflow-wrap:anywhere}
+.inspector dl{font-size:.88rem;margin:.55rem 0 0}.inspector dt{font-weight:700;margin-top:.5rem}.inspector dd{margin:0;overflow-wrap:anywhere}
+.flow-canvas{background:radial-gradient(#b8c8df 1px,transparent 1px) 0 0/15px 15px;padding:1rem clamp(.35rem,3vw,1rem);display:grid;justify-items:stretch}
+.stage{display:grid;justify-items:center;min-width:0}
+.stage .node,.flow-canvas>.node{width:min(100%,17.5rem)}
+.node{padding:0;min-width:0;display:grid;grid-template-columns:1.9rem minmax(0,1fr);align-items:center;background:#fff;color:#17283c;border:1px solid #8095b2;border-left:4px solid #275ca8;border-radius:4px;box-shadow:0 2px 4px #213a591a;text-align:left;min-height:48px;font:650 .86rem/1.2 system-ui,sans-serif;cursor:pointer;align-self:center}
+.node:hover{background:#eef5ff}.node[aria-pressed=true]{outline:2px solid #1c56a5;outline-offset:1px}
+.node>span{overflow-wrap:anywhere;padding:.34rem .45rem .34rem .12rem}
+.node .glyph{display:grid;place-items:center;margin:auto;padding:.15rem;width:1.32rem;height:1.32rem;border-radius:3px;background:#285eaa;color:#fff;font:.72rem/1 ui-monospace,monospace}
+.node.share .glyph{background:#0b6b6a}.node.condition .glyph{background:#49515e}
+.node[data-result=skip]{border-left-color:#5a687b}.node[data-result=failed]{border-left-color:#ad253b}.node[data-result=success]{border-left-color:#157440}
+.node small{display:block;font:650 .73rem/1.2 system-ui,sans-serif;margin-top:.27rem;color:#485b73}.node[data-result=failed] small{color:#9d2033}.node[data-result=success] small{color:#17603b}
+.wire{height:16px;width:1px;background:#7188a7;position:relative;margin:auto}
+.wire:after{content:"";position:absolute;left:-3px;bottom:0;border-inline:3.5px solid transparent;border-top:5px solid #7188a7}
+.split,.merge{position:relative;height:9px;border-inline:1px solid #7188a7;margin-inline:25%}.split{border-top:1px solid #7188a7}.merge{border-bottom:1px solid #7188a7}
+.branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}
+.branch{background:#f5f9ff;border:1px solid #a3b3c6;border-radius:5px;display:grid;justify-items:stretch;gap:.4rem;margin:0;padding:.4rem;min-width:0}
+.branch-label{margin:0;text-align:center;font:750 .78rem/1.2 system-ui,sans-serif;padding:.22rem;color:#175733;background:#e4f1e8}
+.branch:last-child .branch-label{color:#8d2426;background:#fae9e7}
+.flow-svg-note{font-size:.84rem;color:#465b76;margin:0}
+@media(max-width:760px){.flow-designer{grid-template-columns:minmax(0,1fr)}.inspector{order:1;border-right:0;border-top:1px solid #c8d3e0}.flow-canvas{padding-inline:.4rem}}
+@media(max-width:380px){.branch{padding:.25rem}.node{grid-template-columns:1.35rem minmax(0,1fr);font-size:.77rem}.node .glyph{width:1rem;height:1rem}.node small{font-size:.68rem}.branches{gap:.25rem}}
+
+/* Dark portfolio frame; keep the flow canvas and run panel legible in light mode. */
+body{background:#141119;color:#e8e3ed}header,.context{border-color:#45384f}
+header a,.context a{color:#c2acd8}
+.app{color-scheme:light;color:#24203b;border-color:#7c6a87;box-shadow:5px 5px #09060d}
+
+.flow-skip{position:absolute;top:-10rem;left:1rem;padding:.65rem;background:#2b1e37;color:#e8e3ed;z-index:5}
+.flow-skip:focus{top:.75rem}
+</style></head><body>
+<a class="flow-skip" href="#main">Skip to content</a><div class="wrap"><header><a href="./index.html">All projects</a><a href="#project">About the project</a></header>
+<main id="main" tabindex="-1">
+<div class="top"><h1>Training assignments</h1><p>Run a batch, pick an employee, and select any action to see its inputs and outputs. This is a Power Automate–style simulation, not a connected flow.</p></div>
+<section class="app" aria-labelledby="batch"><div class="app-head"><h2 id="batch">Annual records training</h2><span>8 sample employees · fictional data</span></div>
+<div class="controls"><button id="run" disabled>Run full batch</button><button id="retry" disabled>Retry failed</button><button id="reset" disabled>Reset demo</button></div>
+<p class="statusbar" role="status" id="status">No runs yet.</p>
+<section class="flow-shell" aria-labelledby="flow-title">
+<div class="flow-top"><b id="flow-title">Flow canvas</b><label>Inspect employee <select id="flow-person"></select></label></div>
+<div class="flow-designer">
+<aside class="inspector" aria-label="Selected action details" aria-live="polite"><p class="meta" id="inspect-label"></p><h3 id="inspect-title"></h3><p id="inspect-explain"></p><dl><dt>Inputs</dt><dd id="inspect-input"></dd><dt>Outputs</dt><dd id="inspect-output"></dd></dl></aside>
+<div class="flow-canvas" role="group" aria-label="Training assignment actions">
+<div class="stage"><button type="button" class="node " data-node="trigger" aria-pressed="false"><span class="glyph" aria-hidden="true">↯</span><span>Training requested<small></small></span></button></div><div class="wire" aria-hidden="true"></div><div class="stage"><button type="button" class="node share" data-node="get" aria-pressed="false"><span class="glyph" aria-hidden="true">S</span><span>Get prior training records<small></small></span></button></div><div class="wire" aria-hidden="true"></div><div class="stage"><button type="button" class="node condition" data-node="condition" aria-pressed="false"><span class="glyph" aria-hidden="true">◇</span><span>Prior record found?<small></small></span></button></div><div class="wire" aria-hidden="true"></div><div class="split" aria-hidden="true"></div>
+<div class="branches"><div class="branch"><p class="branch-label">True</p><button type="button" class="node " data-node="skip" aria-pressed="false"><span class="glyph" aria-hidden="true">–</span><span>Skip assignment<small></small></span></button></div><div class="branch"><p class="branch-label">False</p><button type="button" class="node share" data-node="create" aria-pressed="false"><span class="glyph" aria-hidden="true">S</span><span>Create assignment<small></small></span></button></div></div>
+<div class="merge" aria-hidden="true"></div><div class="wire" aria-hidden="true"></div><div class="stage"><button type="button" class="node share" data-node="log" aria-pressed="false"><span class="glyph" aria-hidden="true">S</span><span>Write run result<small></small></span></button></div>
+</div></div></section>
+<div class="rows" id="rows"></div>
+<noscript><p>This demo needs JavaScript. Open the preview in a browser to run it.</p></noscript>
+<details class="log" id="log"><summary>Run history</summary><p id="empty">No runs yet.</p><ol id="runs"></ol></details>
+</section>
+<section id="project" class="context"><h2>SharePoint training assignments and certificates</h2><p>I built and tested training assignment workflows for individuals, groups, and all staff. The flows check prior assignments, completions, and verified certificates and log what was created, skipped, or failed. A separate workflow generates a PDF certificate after verified completion. This simulation uses fictional data and never connects to SharePoint.</p><h3>How the workflow handles repeat runs</h3><ul>
+<li>Check for an existing assignment, a completed course, and a verified certificate before writing a new assignment. That also catches completions that don’t have an open assignment.</li>
+<li>Record what was created, skipped, or failed for each person instead of relying on the overall run status.</li>
+<li>Keep certificate generation separate: verified completion triggers the PDF and updates the employee’s training record.</li>
+</ul><ul><li><a href="/demos/program-workspace">Program workspace demo</a></li></ul></section>
+</main></div>
+<script>
+'use strict';
+const seed=[
+  {name:'Avery Brooks',history:'missing'},{name:'Jordan Silva',history:'assigned'},
+  {name:'Morgan Hale',history:'complete'},{name:'Riley Park',history:'certificate'},
+  {name:'Cameron Reed',history:'missing'},{name:'Sam Rivera',history:'missing',failOnce:true},
+  {name:'Taylor Patel',history:'assigned'},{name:'Casey Quinn',history:'missing'}];
+const historyText={missing:'No prior record',assigned:'Open assignment',complete:'Course completed',certificate:'Verified certificate'};
+const ui=Object.fromEntries(['rows','run','retry','reset','status','log','empty','runs'].map(id=>[id,document.getElementById(id)]));
+
+let roster,runCount;
+let selection='condition';
+const person=document.querySelector('#flow-person');
+const actionButtons=[...document.querySelectorAll('[data-node]')];
+const picked=id=>document.getElementById(id);
+const actionInfo={
+ trigger:['Training requested','Starts the simulated batch.'],
+ get:['Get prior training records','Looks for an open assignment, a course completion, or a verified certificate.'],
+ condition:['Prior record found?','True skips the assignment. False attempts to create one.'],
+ skip:['Skip assignment','Leaves the existing record untouched.'],
+ create:['Create assignment','Writes a new assignment when no prior record is found.'],
+ log:['Write run result','Records the outcome for this employee even when the create action fails.']
+};
+for(const member of seed) person.add(new Option(member.name,member.name));
+function drawFlow(){
+ const row=roster.find(x=>x.name===person.value)||roster[0],ran=row.outcome!=='Pending',prior=row.checked||historyText[row.history];
+ const states={
+ trigger:ran?'success':'ready',get:ran?'success':'ready',condition:ran?'success':'ready',
+ skip:!ran?'ready':row.outcome==='Skipped'?'success':'skip',
+ create:!ran?'ready':row.outcome==='Failed'?'failed':row.outcome==='Created'?'success':'skip',
+ log:ran?'success':'ready'
+ };
+ const labels={success:'Succeeded',failed:'Failed',skip:'Not run',ready:'Not run yet'};
+ for(const b of actionButtons){
+  const k=b.dataset.node;b.dataset.result=states[k];b.setAttribute('aria-pressed',String(selection===k));b.querySelector('small').textContent=labels[states[k]];
+ }
+ const inputs={trigger:'Annual records training',get:row.name,condition:ran?prior:'Assignment, completion, and certificate checks',skip:ran?prior:'Condition is true',create:row.name+' · Annual records training',log:row.name};
+ const outputs={trigger:'Employee included in this run.',get:prior,condition:row.outcome==='Skipped'?'True · Existing record found':'False · No prior record',skip:row.reason,create:row.reason,log:row.outcome};
+ picked('inspect-title').textContent=actionInfo[selection][0];
+ picked('inspect-explain').textContent=actionInfo[selection][1];
+ picked('inspect-label').textContent=row.name+' · '+labels[states[selection]];
+ picked('inspect-input').textContent=inputs[selection];
+ picked('inspect-output').textContent=!ran?'Run the batch to see output.':states[selection]==='skip'?'This branch did not run.':outputs[selection];
+}
+person.onchange=drawFlow;
+for(const b of actionButtons)b.onclick=()=>{selection=b.dataset.node;drawFlow();};
+
+function initialize(){roster=seed.map(item=>({...item,outcome:'Pending'}));runCount=0;}
+function render(){
+  const open=new Set([...ui.rows.querySelectorAll('details[open]')].map(el=>el.dataset.name));
+  ui.rows.replaceChildren(...roster.map(row=>{
+    const d=document.createElement('details'), s=document.createElement('summary'), b=document.createElement('b'), p=document.createElement('p'), chip=document.createElement('span');
+    d.dataset.name=row.name; d.open=open.has(row.name); b.textContent=row.name;
+    chip.className='pill '+row.outcome.toLowerCase(); chip.textContent=row.outcome;
+    p.textContent=row.reason||'Before the run: '+historyText[row.history]+'.';
+    s.append(b,chip); d.append(s,p);return d;
+  }));
+  ui.retry.disabled=!roster.some(row=>row.outcome==='Failed');ui.reset.disabled=runCount===0;drawFlow();
+}
+function run(onlyFailed){
+  const rows=onlyFailed?roster.filter(row=>row.outcome==='Failed'):roster;
+  if(!rows.length)return;
+  const count={Created:0,Skipped:0,Failed:0};
+  for(const row of rows){
+    const prior=historyText[row.history];row.checked=prior;
+    if(row.history!=='missing'){row.outcome='Skipped';row.reason=prior+' found. No new assignment written.';}
+    else if(row.failOnce){row.failOnce=false;row.outcome='Failed';row.reason='No prior record found. The simulated write timed out before saving; retry can safely check again.';}
+    else{row.history='assigned';row.outcome='Created';row.assignment='TR-'+(1001+roster.indexOf(row));row.reason='No prior record found. Assignment '+row.assignment+' saved in the demo.';}
+    count[row.outcome]++;
+  }
+  const description=count.Created+' created · '+count.Skipped+' skipped · '+count.Failed+' failed';
+  ui.status.textContent='Run '+(++runCount)+': '+description;
+  const entry=document.createElement('li');entry.textContent=(onlyFailed?'Retry: ':'Full batch: ')+description;ui.runs.append(entry);ui.empty.hidden=true;
+  if(onlyFailed&&!roster.some(row=>row.outcome==='Failed'))ui.run.focus();
+  render();
+}
+ui.run.onclick=()=>run(false);ui.retry.onclick=()=>run(true);ui.reset.onclick=()=>{
+  initialize();person.selectedIndex=0;selection='condition';ui.rows.replaceChildren();ui.runs.replaceChildren();ui.empty.hidden=false;ui.log.open=false;ui.run.focus();render();ui.status.textContent='Demo reset. No runs yet.';
+};
+initialize();ui.run.disabled=false;render();
+</script></body></html>

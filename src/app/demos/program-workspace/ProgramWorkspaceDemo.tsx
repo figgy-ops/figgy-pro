@@ -269,7 +269,7 @@ export default function ProgramWorkspaceDemo() {
             </p>
           </div>
 
-          <div className={styles.teamButtonGrid} aria-label="Team document libraries">
+          <div className={styles.teamButtonGrid} role="group" aria-label="Team document libraries">
             {teams.map((team) => (
               <button
                 type="button"
@@ -292,7 +292,7 @@ export default function ProgramWorkspaceDemo() {
             </p>
           </div>
 
-          <div className={styles.profileGrid} aria-label="Participant profiles">
+          <div className={styles.profileGrid} role="group" aria-label="Participant profiles">
             {people.map((person) => (
               <article className={styles.profileCard} key={person.name}>
                 <button
@@ -373,7 +373,7 @@ export default function ProgramWorkspaceDemo() {
               onClick={() => setSelectedPerson(null)}
               aria-label="Close profile"
             >
-              ×
+              <span aria-hidden="true">×</span>
             </button>
             <div className={styles.profileModalImageWrap} aria-hidden="true">
               <span className={styles.profilePlaceholder}>{selectedPerson.initials}</span>

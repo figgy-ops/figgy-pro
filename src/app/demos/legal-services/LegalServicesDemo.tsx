@@ -95,7 +95,7 @@ export default function LegalServicesDemo() {
       </div>
 
       <header className={styles.siteHeader}>
-        <a className={styles.brand} href="#top" aria-label="Sample Legal Office home">
+        <a className={styles.brand} href="#top">
           <span className={styles.brandName}>Sample Legal Office</span>
           <span className={styles.brandLine}>Counsel and Representation</span>
         </a>
@@ -265,7 +265,7 @@ export default function LegalServicesDemo() {
               aria-label="Close full profile"
               onClick={() => setProfileOpen(false)}
             >
-              ×
+              <span aria-hidden="true">×</span>
             </button>
             <div className={styles.dialogLayout}>
               <span className={styles.modalHeadshot} aria-hidden="true">SA</span>

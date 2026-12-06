@@ -83,7 +83,7 @@
     90deg,
     rgba(122, 29, 19, 0.96) 0%,
     rgba(139, 33, 22, 0.86) 46%,
-    rgba(139, 33, 22, 0.45) 100%
+    #984337 100%
   );
 }
 
@@ -99,7 +99,7 @@
     transparent 60%
   );
   transform: translateX(-100%);
-  animation: heroSheen 4.8s ease-in-out 800ms infinite;
+  animation: heroSheen 3.4s ease-in-out 500ms 1;
 }
 
 .heroContent {
@@ -724,3 +724,9 @@
     transition: none;
   }
 }
+
+
+/* Text colors are separate from decorative brass rules and borders. */
+.kicker,.cardLabel,.compactMeta dt,.profileModalMeta dt{color:#70531f}
+.managerBand .kicker{color:#5e421a}
+.contextLabel{color:#fff1cf}
