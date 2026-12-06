@@ -1,6 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import ProjectList from "./project-list";
 import "./portfolio-home.css";
+
+const title = "Caroline McLallen | Power Automate & SharePoint Portfolio";
+const description =
+  "I’m a systems analyst in Austin. Try a Power Automate training workflow, explore a SharePoint Framework demo, and see my work in web accessibility.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", type: "website" },
+  twitter: { card: "summary", title, description },
+};
 
 export default function Home() {
   return (
