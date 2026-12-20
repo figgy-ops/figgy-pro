@@ -5,7 +5,7 @@ import "./portfolio-home.css";
 
 const title = "Caroline McLallen | Systems Analyst, Networking & Infrastructure";
 const description =
-  "Systems analyst in Austin with experience in enterprise IT, network operations, systems administration and automation. Explore infrastructure interests and technical projects.";
+  "Austin-based systems analyst with over six years of enterprise IT experience in network operations, identity and systems administration, automation, and independent Linux infrastructure research.";
 
 export const metadata: Metadata = {
   title,
@@ -19,48 +19,50 @@ export default function Home() {
   return (
     <div className="portfolio-home">
 <a className="skip" href="#main">Skip to content</a><div className="wrap">
-<header className="mast"><nav aria-label="Main"><a href="#infrastructure">Infrastructure</a><a href="#engineering-projects">Technical projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#demos">Demos</a><a href="#contact">Contact</a></nav></header>
-<main id="main" tabIndex={-1}><span id="content" /><div className="intro"><div><h1 id="top">Caroline McLallen</h1><p><strong>Systems Analyst | Networking, Infrastructure &amp; Automation</strong></p><p>I have over six years of experience in enterprise IT, systems administration and automation, including hands-on network operations.</p><p>My technical interests include network infrastructure, Linux systems, self-hosted AI and infrastructure automation. I continue to expand my expertise through independent technical projects and CCNA studies.</p><p className="hero-contacts"><a href="mailto:caroline360@gmail.com">Email</a><a href="https://www.linkedin.com/in/caroline-mclallen/">LinkedIn</a><a href="https://github.com/figgy-ops">GitHub</a></p></div><div className="index-mark" aria-hidden="true"><span>C / M</span></div></div>
+<header className="mast"><nav aria-label="Main"><a href="#infrastructure">Infrastructure</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></header>
+<main id="main" tabIndex={-1}><span id="content" /><div className="intro"><div><h1 id="top">Caroline McLallen</h1><p><strong>Systems Analyst | Networking, Infrastructure &amp; Automation</strong></p><p>I work in enterprise IT, with over six years of experience supporting systems, networks and the people who depend on them. My current role focuses on systems automation in the public sector.</p><p>Outside of work, I build and operate Linux-based AI services and study networking. I am interested in how systems behave under failure, resource constraints and changing operating conditions.</p><p className="hero-contacts"><a href="mailto:caroline360@gmail.com">Email</a><a href="https://www.linkedin.com/in/caroline-mclallen/">LinkedIn</a><a href="https://github.com/figgy-ops">GitHub</a></p></div><div className="index-mark" aria-hidden="true"><span>C / M</span></div></div>
 <section id="infrastructure" className="section" aria-labelledby="infrastructure-heading">
-<h2 id="infrastructure-heading">Networking &amp; infrastructure</h2>
-<p>Hands-on experience from enterprise IT support and administration, alongside ongoing independent study.</p>
-<div className="jobs">
-<article className="job"><h3>Network operations</h3><p>Physical switch installation, racking and stacking, VLAN and switch port assignments, and connectivity troubleshooting. Familiar with Fortinet networking and endpoint management, Cisco Meraki wireless infrastructure and network monitoring.</p></article>
-<article className="job"><h3>Systems administration &amp; automation</h3><p>Windows environments, Active Directory, Microsoft Entra ID, access management and PowerShell and Bash scripting. Independent work with Linux, Docker and application hosting.</p></article>
-<article className="job"><h3>Ongoing study</h3><p>Studying for the Cisco CCNA, with an emphasis on routing, switching, subnetting and network troubleshooting. Exploring Linux systems and AI inference infrastructure.</p></article>
+<h2 id="infrastructure-heading">Infrastructure</h2>
+<div className="infra-grid">
+<article><h3>Network operations</h3><p>Hands-on switch installation, rack and stack, VLAN and switch port assignments, and connectivity troubleshooting. Experience with Cisco Catalyst switching and Fortinet networking equipment, alongside Cisco Meraki wireless infrastructure.</p></article>
+<article><h3>Enterprise systems</h3><p>Windows endpoints and accounts, Active Directory, Entra ID, Microsoft 365 access and external sharing, device deployment and troubleshooting. Familiar with FortiClient EMS, SolarWinds Orion and Datto RMM in enterprise environments.</p></article>
+<article><h3>Automation</h3><p>Build PowerShell and Bash scripts and workflow automations to reduce repetitive administration, validate records and surface failures. Test repeat runs, recovery paths and permission boundaries.</p></article>
+<article><h3>Independent infrastructure work</h3><p>Operate Linux and Docker Compose services, local model inference, persistent state and backups on commodity hardware. Currently studying for the Cisco CCNA.</p></article>
 </div>
-</section>
-<section id="engineering-projects" className="section" aria-labelledby="engineering-projects-heading">
-<h2 id="engineering-projects-heading">Technical projects</h2>
-<div className="jobs"><article className="job"><h3>Continuum</h3><p className="job-meta">Independent project · Self-hosted AI infrastructure</p><p>Experimenting with persistent agent services on Linux using Docker Compose and local model inference through Ollama. The project explores service isolation, resource constraints, persistent state, backups and recovery, and permission boundaries.</p><p>Focus: understanding the infrastructure required to run and maintain local AI services, rather than relying exclusively on hosted APIs.</p><figure style={{margin:"1rem 0",maxWidth:"46rem"}}><svg role="img" aria-labelledby="continuum-architecture-title continuum-architecture-desc" viewBox="0 0 360 270" style={{display:"block",width:"100%",height:"auto",maxWidth:"36rem",background:"#1c1723",border:"1px solid #675477",borderRadius:"4px"}} xmlns="http://www.w3.org/2000/svg"><title id="continuum-architecture-title">Continuum local AI architecture</title><desc id="continuum-architecture-desc">A Linux host runs Docker Compose services. The application communicates with the Ollama inference service and reads and writes persistent state. State can be backed up and exported.</desc><g fill="none" stroke="#bfa9d5" strokeWidth="1.7" strokeLinejoin="round"><path d="M180 50 V68"/><path d="M180 106 V116 H87 V126"/><path d="M180 116 H273 V126"/><path d="M162 148 H198"/><path d="M87 170 V202"/><path d="M162 224 H198"/></g><g><rect x="100" y="12" width="160" height="38" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="180" y="35" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="180" dy="0">Linux host</tspan></text></g><g><rect x="100" y="68" width="160" height="38" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="180" y="91" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="180" dy="0">Docker Compose</tspan></text></g><g><rect x="12" y="126" width="150" height="44" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="87" y="145" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="87" dy="0">Continuum</tspan><tspan x="87" dy="14">Agent service</tspan></text></g><g><rect x="198" y="126" width="150" height="44" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="273" y="145" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="273" dy="0">Ollama</tspan><tspan x="273" dy="14">Local inference</tspan></text></g><g><rect x="12" y="202" width="150" height="44" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="87" y="221" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="87" dy="0">Persistent state</tspan><tspan x="87" dy="14">SQLite</tspan></text></g><g><rect x="198" y="202" width="150" height="44" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="273" y="221" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="273" dy="0">Backups</tspan><tspan x="273" dy="14">and exports</tspan></text></g></svg><figcaption className="muted" style={{marginTop:".45rem",maxWidth:"63ch"}}>Simplified architecture of my independent Continuum project. Local inference and application services run in containers on Linux, with durable state and backup/export capabilities.</figcaption></figure></article></div>
 </section>
 <section id="experience" className="section" aria-labelledby="experience-heading">
 <h2 id="experience-heading">Experience</h2>
 <div className="jobs">
-<article className="job">
-<div><h3>Systems Analyst III / Automation Specialist</h3><p className="job-meta">Public sector · August 2026 to present</p>
-<p>Build and test tools for staff training, intake, and compliance tracking. For the <Link href="/training.html">training system</Link>, I built assignment rules that check for previous assignments and completions, tested the individual, group, and all-staff paths, and built a separate workflow to issue PDF certificates after completion is verified.</p>
-<p>Built an <Link href="/inventory.html">application inventory</Link> with a print view for compliance reviews. I also test public websites with a keyboard and WAVE, document fixes, and train staff on internal search and collaboration tools.</p>
-</div></article>
-<article className="job">
-<div><h3>IT Support Specialist III</h3><p className="job-meta">Public sector · February 2024 to July 2026</p>
-<p>Rebuilt the <Link href="/contracts.html">staff intranet and contract library</Link>. I redesigned navigation, organized contracts with metadata and views, and documented permissions and external sharing so site owners knew what to do. I also troubleshot guest access and supported staff working across multiple locations.</p>
-</div></article>
-<article className="job">
-<div><h3>Microsoft 365 / SharePoint Consultant</h3><p className="job-meta">Independent consulting · June 2025 to present</p>
-<p>Advise on who should have access, how to organize documents, and how to make sites easier to navigate. Help people choose a collaboration setup that fits how they work.</p>
-</div></article>
-<article className="job">
-<div><h3>IT / Operations Support Specialist</h3><p className="job-meta">Private law firm · May 2020 to February 2024</p>
-<p>Rebuilt the public website and managed the WordPress intranet. Supported employee accounts, devices, and the business applications staff used every day.</p>
-</div></article>
+<article className="job"><h3>Systems Analyst III / Automation Specialist</h3><p className="job-meta">Public sector · August 2026 to present</p>
+<p>Build and maintain internal systems for staff training, intake and compliance. Developed <Link href="/training.html">training assignment workflows</Link> with duplicate checks, per-record failure logging and separate certificate generation after verified completion.</p>
+<p>Automate identity and application administration with PowerShell and Power Automate. Built an <Link href="/inventory.html">application inventory</Link> for compliance reviews and document accessibility issues and remediation for public websites.</p>
+</article>
+<article className="job"><h3>IT Support Specialist III</h3><p className="job-meta">Public sector · February 2024 to July 2026</p>
+<p>Supported users and enterprise systems across multiple locations, including account and access troubleshooting, Microsoft 365 administration, endpoint support and network connectivity. Worked with network and endpoint support tools as part of the broader IT environment.</p>
+<p>Rebuilt the <Link href="/contracts.html">staff intranet and contract library</Link>, organized records using metadata, and documented site ownership, permissions and external sharing. Troubleshot guest access and helped users navigate collaboration systems.</p>
+</article>
+<article className="job"><h3>Microsoft 365 / SharePoint Consultant</h3><p className="job-meta">Independent consulting · June 2025 to present</p><p>Advise on access, document organization and collaboration system design. Translate operational requirements into manageable permissions, processes and site structures.</p></article>
+<article className="job"><h3>IT / Operations Support Specialist</h3><p className="job-meta">Private law firm · May 2020 to February 2024</p><p>Supported employee accounts, devices and business applications, and maintained the firm&apos;s internal and public web systems. Developed practical experience troubleshooting the systems a small organization relies on day to day.</p></article>
 </div></section>
+<section id="engineering-projects" className="section" aria-labelledby="engineering-projects-heading">
+<h2 id="engineering-projects-heading">Continuum</h2>
+<p className="job-meta">Independent research and infrastructure project</p>
+<div className="continuum-grid"><div>
+<p>I am building a self-hosted environment for persistent AI agents to investigate whether continuity can survive changes to an underlying model or runtime. The research draws on artificial life and cybernetics; the infrastructure makes the experiments reproducible.</p>
+<p>The current prototype runs on a CPU-only Linux host with Docker Compose, Ollama and SQLite. I have tested checkpointing, memory retrieval, model migration, agent forking, permission enforcement and backup/export paths.</p>
+<p><Link href="/continuum.html">Read the technical case study</Link></p>
+</div><figure style={{margin:0,maxWidth:"36rem"}}><svg role="img" aria-labelledby="continuum-architecture-title continuum-architecture-desc" viewBox="0 0 360 270" style={{display:"block",width:"100%",height:"auto",maxWidth:"36rem",background:"#1c1723",border:"1px solid #675477",borderRadius:"4px"}} xmlns="http://www.w3.org/2000/svg"><title id="continuum-architecture-title">Continuum local AI architecture</title><desc id="continuum-architecture-desc">A Linux host runs Docker Compose services. The application communicates with the Ollama inference service and reads and writes persistent state. State can be backed up and exported.</desc><g fill="none" stroke="#bfa9d5" strokeWidth="1.7" strokeLinejoin="round"><path d="M180 50 V68"/><path d="M180 106 V116 H87 V126"/><path d="M180 116 H273 V126"/><path d="M162 148 H198"/><path d="M87 170 V202"/><path d="M162 224 H198"/></g><g><rect x="100" y="12" width="160" height="38" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="180" y="35" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="180" dy="0">Linux host</tspan></text></g><g><rect x="100" y="68" width="160" height="38" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="180" y="91" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="180" dy="0">Docker Compose</tspan></text></g><g><rect x="12" y="126" width="150" height="44" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="87" y="145" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="87" dy="0">Continuum</tspan><tspan x="87" dy="14">Agent service</tspan></text></g><g><rect x="198" y="126" width="150" height="44" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="273" y="145" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="273" dy="0">Ollama</tspan><tspan x="273" dy="14">Local inference</tspan></text></g><g><rect x="12" y="202" width="150" height="44" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="87" y="221" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="87" dy="0">Persistent state</tspan><tspan x="87" dy="14">SQLite</tspan></text></g><g><rect x="198" y="202" width="150" height="44" rx="4" fill="#30243e" stroke="#aa94c0"/><text x="273" y="221" textAnchor="middle" fill="#f0e8f6" fontSize="12" fontFamily="system-ui,sans-serif"><tspan x="273" dy="0">Backups</tspan><tspan x="273" dy="14">and exports</tspan></text></g></svg><figcaption className="muted" style={{marginTop:".45rem"}}>Local inference and application services run on Linux, with persistent state and backup/export capabilities.</figcaption></figure></div>
+</section>
 <section id="skills" className="section" aria-labelledby="skills-heading">
 <h2 id="skills-heading">Tools &amp; credentials</h2>
-<p>Networking and systems: Fortinet, Cisco Meraki, Active Directory, Microsoft Entra ID, Windows, Linux, Docker, PowerShell and Bash. </p><p>Enterprise automation and development: Power Automate, SharePoint Online, SPFx, PnP PowerShell, Python, TypeScript, React and pytest.</p>
-<p id="accessibility">Accessibility: WCAG 2.1 and 2.2, keyboard testing, WAVE, and accessible component design.</p>
-<p>Fortinet NSE Level 3: Certified Associate · Career Essentials in System Administration.</p>
-</section>
+<div className="infra-grid">
+<div><h3>Networking &amp; operations</h3><p>Cisco Catalyst, Cisco Meraki, Fortinet, Windows, Active Directory, Microsoft Entra ID, SolarWinds Orion, Datto RMM.</p></div>
+<div><h3>Automation &amp; systems</h3><p>PowerShell, Bash, Power Automate, PnP PowerShell, SharePoint Online, SPFx, Python, TypeScript, React and pytest.</p></div>
+<div><h3>Independent research</h3><p>Ubuntu Linux, Docker Compose, Ollama, SQLite, local inference, persistent agent services.</p></div>
+<div><h3>Credentials &amp; study</h3><p>Fortinet NSE Level 3: Certified Associate; Career Essentials in System Administration. CCNA study in progress.</p><p id="accessibility">WCAG 2.1 and 2.2, keyboard testing, WAVE and accessible component design.</p></div>
+</div></section>
+<section id="work" className="section"><h2>Projects</h2><p className="muted">Independent research, enterprise automation and simplified demonstrations. Work-related simulations use fictional records and do not connect to internal systems.</p>
+<ProjectList /></section>
 <section id="demos" className="section" aria-labelledby="demos-heading">
 <h2 id="demos-heading">Demos</h2><p className="muted">Interactive demos with fictional content.</p>
 <div className="demo-group">
@@ -85,8 +87,7 @@ export default function Home() {
 </ul>
 </div></details>
 </section>
-<section id="work" className="section"><h2>Projects</h2><p className="muted">Project notes and simplified simulations. They use sample records and aren’t copies of the internal tools.</p>
-<ProjectList /></section>
+
 
 </main><footer id="contact"><a href="mailto:caroline360@gmail.com">Email</a> · <a href="https://github.com/figgy-ops">GitHub</a> · <a href="https://www.linkedin.com/in/caroline-mclallen/">LinkedIn</a></footer></div>
     </div>

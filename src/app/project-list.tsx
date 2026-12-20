@@ -5,6 +5,7 @@ import { useState } from "react";
 
 const filters = [
   ["all", "All"],
+  ["infrastructure", "Infrastructure"],
   ["automation", "Automation"],
   ["sharepoint", "SharePoint"],
   ["accessibility", "Accessibility"],
@@ -12,6 +13,7 @@ const filters = [
 type Topic = (typeof filters)[number][0];
 
 const projects: { href: string; title: string; detail: string; topics: Topic[]; anchor?: string }[] = [
+  { href: "/continuum.html", title: "Continuum: persistent AI infrastructure", detail: "Local inference, durable agent state, permissions and recovery on a CPU-only Linux host.", topics: ["infrastructure"] },
   { href: "/training.html", title: "SharePoint training assignments and certificates", detail: "Run a batch and see how the flow checks prior records and logs failures.", topics: ["automation", "sharepoint"], anchor: "ai-automation" },
   { href: "/contracts.html", title: "SharePoint intranet and governance", detail: "Find a contract and check how access changes by role.", topics: ["sharepoint"], anchor: "sharepoint-administration" },
   { href: "/inventory.html", title: "Application inventory and accessibility tracking", detail: "Filter an application inventory, review a record, and update its status.", topics: ["sharepoint", "accessibility"], anchor: "web-accessibility" },

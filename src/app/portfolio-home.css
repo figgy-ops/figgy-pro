@@ -110,3 +110,17 @@
 .portfolio-home .other-demos{margin:.75rem 0 0}
 .portfolio-home .other-demos summary{cursor:pointer;color:var(--purple);padding:.45rem 0;min-height:44px}
 .portfolio-home .other-demos .demo-group{margin-top:.5rem}
+
+/* Infrastructure evidence and project case study layout */
+.portfolio-home .infra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 2.25rem;margin-top:1rem}
+.portfolio-home .infra-grid > *{min-width:0;border-top:1px solid var(--border);padding-top:.8rem}
+.portfolio-home .infra-grid p{margin:.38rem 0 0}
+.portfolio-home .continuum-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1.5rem 2rem;margin-top:.85rem}
+.portfolio-home .continuum-grid figure{min-width:0}
+.portfolio-home #experience .job{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:.3rem 1.8rem}
+.portfolio-home #experience .job h3,.portfolio-home #experience .job-meta{grid-column:1}
+.portfolio-home #experience .job h3{grid-row:1}
+.portfolio-home #experience .job-meta{grid-row:2}
+.portfolio-home #experience .job p:not(.job-meta){grid-column:2;margin-top:0}
+.portfolio-home #experience .job p:nth-of-type(2){grid-row:1 / span 2}
+@media(max-width:740px){.portfolio-home .infra-grid,.portfolio-home .continuum-grid,.portfolio-home #experience .job{grid-template-columns:1fr}.portfolio-home #experience .job h3,.portfolio-home #experience .job p,.portfolio-home #experience .job p:not(.job-meta),.portfolio-home #experience .job p:nth-of-type(2){grid-column:1;grid-row:auto}.portfolio-home #experience .job-meta{grid-row:auto}}
